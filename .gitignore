@@ -1,3 +1,13 @@
+# Java compiled files
 *.class
+
+# Local testing files
+input.txt
 output.txt
+
+# VS Code settings
 .vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
