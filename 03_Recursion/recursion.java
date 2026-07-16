@@ -50,9 +50,38 @@ class recursion {
         if(n==0) return 1;
         return n*print8(n-1);
     }
+
+    public void print9(int [] arr){   //Recursion using two pointers
+        int start = 0;
+        int end = arr.length-1;
+        while(start<end){
+            int temp = arr[start];
+            arr[start]=arr[end];
+            arr[end]=temp;
+
+            start++;
+            end--;
+        }
+    }
+
+    void print10(int [] arr){
+        for(int i=0; i<arr.length/2; i++){
+            int temp = arr[i];
+            arr[i] = arr[arr.length-i-1];
+            arr[arr.length-i-1] = temp;
+        }
+    }
+
+    static boolean print11(int i, String s){
+        if(i>=s.length()/2) return true;
+        if(s.charAt(i)!=s.charAt(s.length()-i-1)) return false;
+        return print11(i+1, s);
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
+        //int n = sc.nextInt();
+        String s = sc.nextLine();
 
         //print1(1,n);
         //print2(1,n);
@@ -61,7 +90,22 @@ class recursion {
         //print5(1,n);
         //print6(n, 0);
         //System.out.println(print7(n));
-        System.out.println(print8(n));
+        //System.out.println(print8(n));
+        /*int[] arr = new int[n];
+        for(int i=0; i<n; i++) arr[i]=sc.nextInt();
+
+        recursion rec = new recursion();
+        //rec.print9(arr);
+        rec.print10(arr);
+
+        for(int num:arr){
+            System.out.print(num+" ");
+        }*/
+
+        if (print11(0, s))
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
 
         sc.close();
     }
