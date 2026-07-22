@@ -64,7 +64,7 @@ class recursion {
         }
     }
 
-    void print10(int [] arr){
+    void print10(int [] arr){   //Recursion using single pointer
         for(int i=0; i<arr.length/2; i++){
             int temp = arr[i];
             arr[i] = arr[arr.length-i-1];
@@ -72,7 +72,7 @@ class recursion {
         }
     }
 
-    static boolean print11(int i, String s){
+    static boolean print11(int i, String s){    //Recursion for palindrome
         if(i>=s.length()/2) return true;
         if(s.charAt(i)!=s.charAt(s.length()-i-1)) return false;
         return print11(i+1, s);
